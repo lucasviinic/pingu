@@ -11,7 +11,7 @@ import {
   type QuizView,
   type RunQuizSummary,
   type TriageWord,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import {
   answerQuality,
   buildFallbackQuiz,
@@ -22,7 +22,7 @@ import {
   selectWords,
   type FallbackWord,
   type Shuffle,
-} from '@melro/core';
+} from '@pingu/core';
 import type { LLMProvider } from '../ai/types';
 import type { Repositories } from '../db/repositories';
 import type { QuizQuestionRow } from '../db/repositories/quizzes';

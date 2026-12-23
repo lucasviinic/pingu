@@ -1,4 +1,4 @@
-import type { QuizAnswerResult } from '@melro/contracts';
+import type { QuizAnswerResult } from '@pingu/contracts';
 import type { ReactNode } from 'react';
 import { SpeakButton } from '../shared/SpeakButton';
 import { TrafficLights } from '../shared/TrafficLights';

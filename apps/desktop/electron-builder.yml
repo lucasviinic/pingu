@@ -1,5 +1,5 @@
-appId: app.melro.desktop
-productName: Melro
+appId: app.pingu.desktop
+productName: Pingu
 directories:
   output: dist
 files:
@@ -28,4 +28,4 @@ mac:
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
     LSUIElement: true
-    NSAppleEventsUsageDescription: O Melro lê a música que está tocando no Spotify para mostrar a letra.
+    NSAppleEventsUsageDescription: O Pingu lê a música que está tocando no Spotify para mostrar a letra.

@@ -1,4 +1,4 @@
-import type { CardPlacement, Corner } from '@melro/contracts';
+import type { CardPlacement, Corner } from '@pingu/contracts';
 
 export interface Box {
   left: number;

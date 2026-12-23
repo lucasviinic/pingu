@@ -1,4 +1,4 @@
-import type { Cefr } from '@melro/contracts';
+import type { Cefr } from '@pingu/contracts';
 import { filterTokens } from './filter';
 import { normalize } from './normalize';
 import { detectPhrases, type Phrase } from './phrases';

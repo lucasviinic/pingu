@@ -1,4 +1,4 @@
-import type { Provider } from '@melro/contracts';
+import type { Provider } from '@pingu/contracts';
 
 export interface SecretStore {
   get(provider: Provider): string | null;

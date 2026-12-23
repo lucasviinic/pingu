@@ -1,5 +1,5 @@
-import type { Accent } from '@melro/contracts';
-import { pickRecording } from '@melro/core';
+import type { Accent } from '@pingu/contracts';
+import { pickRecording } from '@pingu/core';
 
 export interface FoundRecording {
   url: string;
@@ -44,7 +44,7 @@ export class UnavailableError extends Error {
 export const MAX_BYTES = 1_048_576;
 
 export const wikimediaUserAgent = (version: string) =>
-  `Melro/${version} (https://github.com/lucasviinic/melro)`;
+  `Pingu/${version} (https://github.com/lucasviinic/pingu)`;
 const TIMEOUT_MS = 15_000;
 const MAX_CONTINUES = 5;
 const WIKTIONARY = 'https://en.wiktionary.org/w/api.php';

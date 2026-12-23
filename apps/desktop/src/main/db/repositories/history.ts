@@ -1,5 +1,5 @@
 import { and, asc, count, desc, eq, inArray, lte, sql, type SQL } from 'drizzle-orm';
-import type { HistoryWord, HistoryWordsRequest, PronunciationFill } from '@melro/contracts';
+import type { HistoryWord, HistoryWordsRequest, PronunciationFill } from '@pingu/contracts';
 import {
   quizQuestions,
   quizzes,
@@ -8,7 +8,7 @@ import {
   sessionWords,
   sessions,
   wordSenses,
-} from '@melro/db';
+} from '@pingu/db';
 import type { Db } from '../client';
 
 const LEVELS = new Set(['B1', 'B2', 'C1']);

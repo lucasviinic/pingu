@@ -1,4 +1,4 @@
-import type { CaptureOrigin, SessionStatus, SettingsView } from '@melro/contracts';
+import type { CaptureOrigin, SessionStatus, SettingsView } from '@pingu/contracts';
 import { useEffect, useState } from 'react';
 import { api } from '../shared/api';
 import { useFitWindow } from '../shared/useFitWindow';
@@ -13,20 +13,20 @@ export function App() {
   const root = useFitWindow<HTMLDivElement>();
 
   useEffect(() => {
-    const melro = api();
+    const pingu = api();
     const applySettings = ({ settings }: SettingsView) => {
       setOrigin(settings.origin);
       setStatusBarVisible(settings.showStatusBar);
     };
-    void melro.invoke('session:get-status').then(setStatus);
-    void melro.invoke('settings:get').then(applySettings);
+    void pingu.invoke('session:get-status').then(setStatus);
+    void pingu.invoke('settings:get').then(applySettings);
     const unsubscribe = [
-      melro.on('session:status', (next) => {
+      pingu.on('session:status', (next) => {
         setStatus(next);
         if (next.state === 'idle') setOverlayVisible(true);
       }),
-      melro.on('settings:changed', applySettings),
-      melro.on('overlay:visibility', ({ visible }) => setOverlayVisible(visible)),
+      pingu.on('settings:changed', applySettings),
+      pingu.on('overlay:visibility', ({ visible }) => setOverlayVisible(visible)),
     ];
     return () => unsubscribe.forEach((stop) => stop());
   }, []);

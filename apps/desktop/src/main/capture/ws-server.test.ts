@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
-import type { CaptionEvent } from '@melro/contracts';
+import type { CaptionEvent } from '@pingu/contracts';
 import { ExtensionSource } from './ws-server';
 
 const TOKEN = 'secret-token';

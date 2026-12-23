@@ -6,7 +6,7 @@ import type {
   QuizView,
   RunQuizSummary,
   TriageWord,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import { create } from 'zustand';
 import { api } from '../shared/api';
 

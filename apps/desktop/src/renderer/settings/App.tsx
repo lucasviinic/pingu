@@ -1,4 +1,4 @@
-import type { Provider, Settings, SettingsView as View } from '@melro/contracts';
+import type { Provider, Settings, SettingsView as View } from '@pingu/contracts';
 import { useEffect, useState } from 'react';
 import { api } from '../shared/api';
 import { useFitWindow } from '../shared/useFitWindow';

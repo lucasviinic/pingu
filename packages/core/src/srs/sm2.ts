@@ -1,4 +1,4 @@
-import type { QuestionType } from '@melro/contracts';
+import type { QuestionType } from '@pingu/contracts';
 
 export const DAY_MS = 86_400_000;
 

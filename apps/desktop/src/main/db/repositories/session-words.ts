@@ -1,5 +1,5 @@
 import { and, count, desc, eq } from 'drizzle-orm';
-import { sessionWords } from '@melro/db';
+import { sessionWords } from '@pingu/db';
 import type { Db } from '../client';
 
 export type SessionWordRow = typeof sessionWords.$inferSelect;

@@ -5,8 +5,8 @@ import type {
   Provider,
   QuizQuestionDraft,
   SenseOption,
-} from '@melro/contracts';
-import type { FallbackWord } from '@melro/core';
+} from '@pingu/contracts';
+import type { FallbackWord } from '@pingu/core';
 
 export type OnTranslation = (word: EnrichRequestWord, translation: string) => void;
 export type OnQuestion = (question: QuizQuestionDraft) => void;

@@ -1,4 +1,4 @@
-import type { QuizQuestionDraft } from '@melro/contracts';
+import type { QuizQuestionDraft } from '@pingu/contracts';
 import { levenshtein } from './levenshtein';
 
 export interface MatchResult {

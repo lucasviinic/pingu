@@ -1,4 +1,4 @@
-export const HIGHLIGHT_ATTRIBUTE = 'data-melro-highlight';
+export const HIGHLIGHT_ATTRIBUTE = 'data-pingu-highlight';
 
 const ACCENT = '#7FDBCA';
 

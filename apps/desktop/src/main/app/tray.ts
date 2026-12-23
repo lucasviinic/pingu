@@ -23,7 +23,7 @@ export class AppTray {
     onClick: (bounds: Electron.Rectangle) => void,
   ) {
     this.tray = new Tray(this.icon());
-    this.tray.setToolTip('Melro');
+    this.tray.setToolTip('Pingu');
     this.tray.on('click', () => onClick(this.tray.getBounds()));
     nativeTheme.on('updated', () => this.refresh());
   }

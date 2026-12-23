@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CaptionEvent } from '@melro/contracts';
+import type { CaptionEvent } from '@pingu/contracts';
 import { readCaption, readTitle, watchCaptions } from '../lib/caption-watcher';
 import selectors from '../selectors.json';
 

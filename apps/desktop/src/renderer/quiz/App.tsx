@@ -44,12 +44,12 @@ export function App() {
 
   useEffect(() => {
     const state = useQuiz.getState();
-    const melro = api();
+    const pingu = api();
     const unsubscribe = [
-      melro.on('quiz:question', ({ quizId, question }) =>
+      pingu.on('quiz:question', ({ quizId, question }) =>
         useQuiz.getState().receiveQuestion(quizId, question),
       ),
-      melro.on('quiz:complete', ({ quizId, total }) =>
+      pingu.on('quiz:complete', ({ quizId, total }) =>
         useQuiz.getState().completeQuiz(quizId, total),
       ),
     ];

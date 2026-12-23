@@ -1,4 +1,4 @@
-import { parseLrc, type LrcLine } from '@melro/core';
+import { parseLrc, type LrcLine } from '@pingu/core';
 
 export interface LyricsQuery {
   id: string;

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { CaptionTrack } from '@melro/contracts';
+import type { CaptionTrack } from '@pingu/contracts';
 import { parseJson3, readTimedTextUrl, watchTrack } from '../lib/track';
 
 const ORIGIN = 'https://www.youtube.com';

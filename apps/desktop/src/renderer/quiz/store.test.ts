@@ -5,7 +5,7 @@ import type {
   QuizSummary,
   QuizView,
   RunQuizSummary,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import { spokenWord, useQuiz } from './store';
 
 const question = (id: number): QuizQuestionView => ({
@@ -82,7 +82,7 @@ async function startQuiz(view: QuizView) {
 
 beforeEach(() => {
   invoke.mockClear();
-  vi.stubGlobal('window', { melro: { invoke, on: () => () => undefined } });
+  vi.stubGlobal('window', { pingu: { invoke, on: () => () => undefined } });
   useQuiz.setState({
     quiz: null,
     index: 0,

@@ -1,6 +1,6 @@
 import { asc, eq, lte } from 'drizzle-orm';
-import type { ReviewState } from '@melro/core';
-import { reviews, wordSenses } from '@melro/db';
+import type { ReviewState } from '@pingu/core';
+import { reviews, wordSenses } from '@pingu/db';
 import type { Db } from '../client';
 
 export function reviewsRepository(db: Db) {

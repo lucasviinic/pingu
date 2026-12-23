@@ -15,7 +15,7 @@ const WS_PORT = 47697;
 const EXTENSION = resolve(import.meta.dirname, '../../extension/.output/chrome-mv3');
 const FIXTURE = resolve(import.meta.dirname, '../../extension/tests/fixtures/netflix.html');
 const YOUTUBE_FIXTURE = resolve(import.meta.dirname, '../../extension/tests/fixtures/youtube.html');
-const HIGHLIGHT = '[data-melro-highlight]';
+const HIGHLIGHT = '[data-pingu-highlight]';
 
 let app: ElectronApplication;
 let browser: BrowserContext;
@@ -23,16 +23,16 @@ let netflix: Page;
 const folders: string[] = [];
 
 const tempDir = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'melro-ext-'));
+  const dir = mkdtempSync(join(tmpdir(), 'pingu-ext-'));
   folders.push(dir);
   return dir;
 };
 
 type ExtensionGlobals = { chrome: { storage: { local: { set(items: object): Promise<void> } } } };
-type LooseApi = { melro: { invoke(channel: string, payload: unknown): Promise<unknown> } };
+type LooseApi = { pingu: { invoke(channel: string, payload: unknown): Promise<unknown> } };
 
 const invoke = (page: Page, channel: string, payload?: unknown) =>
-  page.evaluate(([name, body]) => (window as never as LooseApi).melro.invoke(name, body), [
+  page.evaluate(([name, body]) => (window as never as LooseApi).pingu.invoke(name, body), [
     channel,
     payload,
   ] as const);
@@ -53,9 +53,9 @@ test.beforeAll(async () => {
     cwd: resolve(import.meta.dirname, '..'),
     env: {
       ...inherited,
-      MELRO_E2E: '1',
-      MELRO_USER_DATA: tempDir(),
-      MELRO_WS_PORT: String(WS_PORT),
+      PINGU_E2E: '1',
+      PINGU_USER_DATA: tempDir(),
+      PINGU_WS_PORT: String(WS_PORT),
     },
   });
   browser = await chromium.launchPersistentContext(tempDir(), {

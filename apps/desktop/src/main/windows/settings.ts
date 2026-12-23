@@ -19,7 +19,7 @@ export function openSettingsWindow(mode: 'settings' | 'onboarding' = 'settings')
     height: 420,
     useContentSize: true,
     resizable: false,
-    title: mode === 'settings' ? 'Configurações' : 'Melro',
+    title: mode === 'settings' ? 'Configurações' : 'Pingu',
   });
   window.on('closed', () => {
     if (current === window) {

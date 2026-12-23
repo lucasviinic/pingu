@@ -1,9 +1,9 @@
-import type { MelroApi } from '@melro/contracts';
+import type { PinguApi } from '@pingu/contracts';
 
 declare global {
   interface Window {
-    melro: MelroApi;
+    pingu: PinguApi;
   }
 }
 
-export const api = (): MelroApi => window.melro;
+export const api = (): PinguApi => window.pingu;

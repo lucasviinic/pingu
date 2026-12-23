@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { QuizQuestionDraft } from '@melro/contracts';
+import type { QuizQuestionDraft } from '@pingu/contracts';
 import { buildFallbackQuiz, gradeAnswer, levenshtein, sanitizeDraft, selectWords } from './index';
 
 const draft = (overrides: Partial<QuizQuestionDraft>): QuizQuestionDraft => ({

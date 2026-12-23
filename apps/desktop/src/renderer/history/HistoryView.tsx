@@ -5,13 +5,13 @@ import type {
   HistoryScope,
   HistorySession,
   HistoryWord,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import {
   formatNextReview,
   formatSessionHeader,
   formatSessionMeta,
   sessionGroupLabel,
-} from '@melro/core';
+} from '@pingu/core';
 import { useState } from 'react';
 import { audioFillText, type AudioFillState } from './audio';
 import { SpeakButton } from '../shared/SpeakButton';

@@ -1,4 +1,4 @@
-import type { CardPlacement, WordCard } from '@melro/contracts';
+import type { CardPlacement, WordCard } from '@pingu/contracts';
 import { AnimatePresence, motion } from 'motion/react';
 import { useStackDrag } from './useStackDrag';
 import { CompactCard, FullCard, type CardActions } from './WordCardView';

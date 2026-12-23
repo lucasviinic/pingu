@@ -1,4 +1,4 @@
-import type { QuizQuestionDraft } from '@melro/contracts';
+import type { QuizQuestionDraft } from '@pingu/contracts';
 import type { Shuffle } from './sanitize';
 
 export interface FallbackWord {

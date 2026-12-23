@@ -159,7 +159,7 @@ export type InvokeResponse<C extends InvokeChannel> = z.infer<
 export type EventChannel = keyof typeof eventChannels;
 export type EventPayload<C extends EventChannel> = z.infer<(typeof eventChannels)[C]>;
 
-export interface MelroApi {
+export interface PinguApi {
   invoke<C extends InvokeChannel>(
     channel: C,
     ...payload: InvokeRequest<C> extends undefined ? [] : [InvokeRequest<C>]

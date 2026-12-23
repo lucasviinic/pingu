@@ -1,4 +1,4 @@
-import { knownWords } from '@melro/db';
+import { knownWords } from '@pingu/db';
 import { eq } from 'drizzle-orm';
 import type { Db } from '../client';
 

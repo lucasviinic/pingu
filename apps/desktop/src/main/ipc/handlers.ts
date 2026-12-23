@@ -7,7 +7,7 @@ import {
   type InvokeChannel,
   type InvokeRequest,
   type InvokeResponse,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 
 type HandlerResult<C extends InvokeChannel> =
   InvokeResponse<C> extends undefined

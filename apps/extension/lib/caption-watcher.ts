@@ -1,4 +1,4 @@
-import type { CaptionEvent, Source } from '@melro/contracts';
+import type { CaptionEvent, Source } from '@pingu/contracts';
 
 export interface SiteConfig {
   source: Source;

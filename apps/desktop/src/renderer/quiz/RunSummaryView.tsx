@@ -1,5 +1,5 @@
-import type { RunQuizSummary, RunSubsession } from '@melro/contracts';
-import { formatElapsed, sourceLabel } from '@melro/core';
+import type { RunQuizSummary, RunSubsession } from '@pingu/contracts';
+import { formatElapsed, sourceLabel } from '@pingu/core';
 import { TrafficLights } from '../shared/TrafficLights';
 
 export interface RunSummaryViewProps {

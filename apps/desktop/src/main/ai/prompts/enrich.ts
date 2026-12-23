@@ -1,4 +1,4 @@
-import type { EnrichRequestWord, Level } from '@melro/contracts';
+import type { EnrichRequestWord, Level } from '@pingu/contracts';
 
 const system = (
   level: Level,

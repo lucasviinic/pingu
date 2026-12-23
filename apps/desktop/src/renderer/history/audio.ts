@@ -1,4 +1,4 @@
-import type { PronunciationFill, PronunciationProgress } from '@melro/contracts';
+import type { PronunciationFill, PronunciationProgress } from '@pingu/contracts';
 
 export type AudioFillState =
   | { kind: 'idle' }

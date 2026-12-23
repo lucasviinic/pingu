@@ -1,4 +1,4 @@
-import type { Source } from '@melro/contracts';
+import type { Source } from '@pingu/contracts';
 
 interface NetflixPlayer {
   getCurrentTime(): number;

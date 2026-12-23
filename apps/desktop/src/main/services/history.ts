@@ -3,7 +3,7 @@ import type {
   HistoryWords,
   HistoryWordsRequest,
   PronunciationFill,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import type { Repositories } from '../db/repositories';
 import type { SessionRow } from '../db/repositories/sessions';
 

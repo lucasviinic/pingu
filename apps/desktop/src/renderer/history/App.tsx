@@ -1,4 +1,4 @@
-import type { HistoryFilter, HistoryList, HistoryScope, HistoryWords } from '@melro/contracts';
+import type { HistoryFilter, HistoryList, HistoryScope, HistoryWords } from '@pingu/contracts';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../shared/api';
 import { audioFillState, listKey, type AudioFill } from './audio';

@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, unlinkSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DAY_MS } from '@melro/core';
+import { DAY_MS } from '@pingu/core';
 import { createHarness } from '../test/harness';
 import {
   TemporaryError,
@@ -62,7 +62,7 @@ const sense = (lemma: string) =>
 
 beforeEach(() => {
   h = createHarness();
-  dir = join(mkdtempSync(join(tmpdir(), 'melro-pron-')), 'pronunciations');
+  dir = join(mkdtempSync(join(tmpdir(), 'pingu-pron-')), 'pronunciations');
   sleeps = [];
   ready = [];
   progress = [];

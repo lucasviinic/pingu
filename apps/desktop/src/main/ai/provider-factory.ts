@@ -7,7 +7,7 @@ import {
   SenseMatchSchema,
   type EnrichRequestWord,
   type Provider,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import { generateText, Output, streamText, type LanguageModel } from 'ai';
 import { buildEnrichPrompt } from './prompts/enrich';
 import { buildMatchPrompt } from './prompts/match';

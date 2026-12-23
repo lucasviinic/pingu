@@ -6,21 +6,25 @@ const SIZE = 22;
 const outputDir = resolve(import.meta.dirname, '../resources/icons');
 mkdirSync(outputDir, { recursive: true });
 
+// The Pingu mark: an eye ring with a pupil and a beak pointing right.
 const glyph = (color, dot) => `
   <body style="margin:0;background:transparent">
     <div style="width:${SIZE}px;height:${SIZE}px;display:flex;align-items:center;justify-content:center">
-      <span style="position:relative;width:17px;height:12px;border:1.5px solid ${color};border-radius:3px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1.5px;padding-bottom:2px">
-        <span style="width:9px;height:1.5px;background:${color};border-radius:1px"></span>
-        <span style="width:6px;height:1.5px;background:${color};border-radius:1px"></span>
-        ${dot ? '<span style="position:absolute;top:-3px;right:-3px;width:5px;height:5px;border-radius:50%;background:#FF453A"></span>' : ''}
+      <span style="position:relative;width:17px;height:14px">
+        <span style="position:absolute;left:0;top:0.5px;width:13px;height:13px;border:1.6px solid ${color};border-radius:50%;box-sizing:border-box"></span>
+        <span style="position:absolute;left:7.2px;top:5.7px;width:2.6px;height:2.6px;border-radius:50%;background:${color}"></span>
+        <span style="position:absolute;left:12px;top:4px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:4.5px solid ${color}"></span>
+        ${dot ? '<span style="position:absolute;top:-2px;right:-2px;width:5px;height:5px;border-radius:50%;background:#FF453A"></span>' : ''}
       </span>
     </div>
   </body>`;
 
 const ICONS = [
   ['trayTemplate', '#000', false],
-  ['trayActiveLight', '#fff', true],
-  ['trayActiveDark', '#000', true],
+  ['trayActiveLight', '#fff', false],
+  ['trayActiveDark', '#000', false],
+  ['trayAttentionLight', '#fff', true],
+  ['trayAttentionDark', '#000', true],
 ];
 
 const browser = await chromium.launch({ channel: 'chrome' });

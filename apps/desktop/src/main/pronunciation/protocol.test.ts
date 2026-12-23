@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { servePronunciation } from './protocol';
 
-const dir = mkdtempSync(join(tmpdir(), 'melro-protocol-'));
+const dir = mkdtempSync(join(tmpdir(), 'pingu-protocol-'));
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 

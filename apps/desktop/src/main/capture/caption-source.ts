@@ -1,4 +1,4 @@
-import type { CaptionEvent } from '@melro/contracts';
+import type { CaptionEvent } from '@pingu/contracts';
 
 export interface CaptionSource {
   start(): void | Promise<void>;

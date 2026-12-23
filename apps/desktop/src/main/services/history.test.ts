@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DAY_MS } from '@melro/core';
+import { DAY_MS } from '@pingu/core';
 import { createHarness } from '../test/harness';
 
 type Harness = ReturnType<typeof createHarness>;

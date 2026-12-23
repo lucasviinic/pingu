@@ -1,5 +1,5 @@
 import { desc, eq } from 'drizzle-orm';
-import { runs } from '@melro/db';
+import { runs } from '@pingu/db';
 import type { Db } from '../client';
 
 export type RunRow = typeof runs.$inferSelect;

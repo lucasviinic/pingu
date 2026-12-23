@@ -5,7 +5,7 @@ import type {
   Provider,
   Settings,
   SettingsView as View,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import { useState } from 'react';
 import { TrafficLights } from '../shared/TrafficLights';
 import {

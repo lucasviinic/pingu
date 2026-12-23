@@ -1,5 +1,5 @@
-import { buildFallbackQuiz } from '@melro/core';
-import type { QuizQuestionDraft } from '@melro/contracts';
+import { buildFallbackQuiz } from '@pingu/core';
+import type { QuizQuestionDraft } from '@pingu/contracts';
 import type { LLMProvider } from './types';
 
 const REST_OF_ANSWER_MS = 300;

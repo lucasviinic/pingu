@@ -8,8 +8,8 @@ import type {
   CaptureOrigin,
   Provider,
   SettingsView,
-} from '@melro/contracts';
-import { createPipeline, createWordLookup } from '@melro/core/pipeline';
+} from '@pingu/contracts';
+import { createPipeline, createWordLookup } from '@pingu/core/pipeline';
 import { fakeProvider } from './ai/fake-provider';
 import { createProvider } from './ai/provider-factory';
 import type { LLMProvider } from './ai/types';
@@ -46,7 +46,7 @@ import { openSettingsWindow } from './windows/settings';
 
 const STATUS_TICK_MS = 1_000;
 const REWIND_SECONDS = 10;
-const isE2E = !app.isPackaged && process.env.MELRO_E2E === '1';
+const isE2E = !app.isPackaged && process.env.PINGU_E2E === '1';
 
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
@@ -58,11 +58,11 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 function configurePaths() {
-  app.setName('Melro');
-  const userData = process.env.MELRO_USER_DATA;
+  app.setName('Pingu');
+  const userData = process.env.PINGU_USER_DATA;
   app.setPath(
     'userData',
-    !app.isPackaged && userData ? userData : join(app.getPath('appData'), 'Melro'),
+    !app.isPackaged && userData ? userData : join(app.getPath('appData'), 'Pingu'),
   );
 }
 
@@ -71,7 +71,7 @@ async function bootstrap() {
   app.dock?.hide();
 
   const userData = app.getPath('userData');
-  const { db, close } = openDatabase(join(userData, 'melro.db'), migrationsDir());
+  const { db, close } = openDatabase(join(userData, 'pingu.db'), migrationsDir());
   const repos = createRepositories(db);
   const secrets = createSafeStorageSecrets(join(userData, 'secrets.json'));
   const settings = new SettingsService({ repo: repos.settings, secrets });
@@ -94,7 +94,7 @@ async function bootstrap() {
 
   const source = new ExtensionSource({
     token: settings.pairingToken(),
-    port: Number(process.env.MELRO_WS_PORT) || settings.get().wsPort,
+    port: Number(process.env.PINGU_WS_PORT) || settings.get().wsPort,
   });
   try {
     await source.start();
@@ -171,7 +171,7 @@ async function bootstrap() {
     player: isE2E ? fakeSpotify : new AppleScriptPlayer(),
     lyrics: isE2E
       ? new FakeLyricsClient(E2E_SONGS)
-      : new LrclibClient({ userAgent: `Melro/${app.getVersion()}` }),
+      : new LrclibClient({ userAgent: `Pingu/${app.getVersion()}` }),
     ranks: lexicon.ranks,
     now,
   });
@@ -180,7 +180,7 @@ async function bootstrap() {
   spotify.on('caption', (caption: CaptionEvent) => session.handleCaption(caption));
   spotify.on('notice', (notice: SpotifyNotice | null) => session.setSourceNotice(notice));
   if (isE2E) {
-    app.on('melro:spotify' as never, ((state: SpotifyState) => fakeSpotify.set(state)) as never);
+    app.on('pingu:spotify' as never, ((state: SpotifyState) => fakeSpotify.set(state)) as never);
   }
 
   const settingsView = (): SettingsView => ({
@@ -313,7 +313,7 @@ async function bootstrap() {
     },
     logShortcut,
   );
-  if (isE2E) app.on('melro:toggle-search' as never, toggleSearch);
+  if (isE2E) app.on('pingu:toggle-search' as never, toggleSearch);
 
   overlay.create(publishLayout);
   menu.create();

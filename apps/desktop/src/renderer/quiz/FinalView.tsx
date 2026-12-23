@@ -1,5 +1,5 @@
-import type { QuizResult } from '@melro/contracts';
-import { questionTypeLabel, scoreHeadline } from '@melro/core';
+import type { QuizResult } from '@pingu/contracts';
+import { questionTypeLabel, scoreHeadline } from '@pingu/core';
 import { SpeakButton } from '../shared/SpeakButton';
 import { TrafficLights } from '../shared/TrafficLights';
 

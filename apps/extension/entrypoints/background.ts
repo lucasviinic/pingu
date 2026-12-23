@@ -3,14 +3,14 @@ import {
   type CaptionEvent,
   type Source,
   type WindowBounds,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import { browser } from 'wxt/browser';
 import { defineBackground } from 'wxt/utils/define-background';
 import { AppConnection, type SocketLike } from '../lib/connection';
 import type { RuntimeMessage, StatusReply, TabMessage } from '../lib/messages';
 import { rewindPlayer } from '../lib/rewind';
 
-const WAKE_ALARM = 'melro-wake';
+const WAKE_ALARM = 'pingu-wake';
 
 async function boundsOf(windowId: number | undefined): Promise<WindowBounds | undefined> {
   if (windowId === undefined) return undefined;

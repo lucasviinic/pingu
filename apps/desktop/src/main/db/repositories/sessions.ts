@@ -1,5 +1,5 @@
 import { asc, desc, eq } from 'drizzle-orm';
-import { sessions } from '@melro/db';
+import { sessions } from '@pingu/db';
 import type { Db } from '../client';
 
 export type SessionRow = typeof sessions.$inferSelect;

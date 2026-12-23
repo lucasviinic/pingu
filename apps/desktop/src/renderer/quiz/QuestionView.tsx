@@ -1,5 +1,5 @@
-import type { QuizAnswerResult, QuizQuestionView } from '@melro/contracts';
-import { questionTypeLabel } from '@melro/core';
+import type { QuizAnswerResult, QuizQuestionView } from '@pingu/contracts';
+import { questionTypeLabel } from '@pingu/core';
 import { useState } from 'react';
 import { SpeakButton } from '../shared/SpeakButton';
 import { QuizFrame, Verdict } from './QuizFrame';

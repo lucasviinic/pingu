@@ -73,15 +73,15 @@ export default tseslint.config(
   },
   {
     files: ['packages/core/**'],
-    rules: packageRule('core depende só de contracts.', '@melro/db', 'electron', 'better-sqlite3'),
+    rules: packageRule('core depende só de contracts.', '@pingu/db', 'electron', 'better-sqlite3'),
   },
   {
     files: ['packages/db/**'],
-    rules: packageRule('db depende só de contracts.', '@melro/core', 'electron'),
+    rules: packageRule('db depende só de contracts.', '@pingu/core', 'electron'),
   },
   {
     files: ['packages/contracts/**'],
-    rules: packageRule('contracts não depende de outros pacotes.', '@melro/core', '@melro/db'),
+    rules: packageRule('contracts não depende de outros pacotes.', '@pingu/core', '@pingu/db'),
   },
   {
     files: ['apps/desktop/src/renderer/**'],
@@ -91,7 +91,7 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       ...packageRule(
         'O renderer só exibe dados e usa o preload.',
-        '@melro/db',
+        '@pingu/db',
         'better-sqlite3',
         'electron',
       ),

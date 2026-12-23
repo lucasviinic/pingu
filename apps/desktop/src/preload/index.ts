@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
-import { eventChannels, invokeChannels, type MelroApi } from '@melro/contracts';
+import { eventChannels, invokeChannels, type PinguApi } from '@pingu/contracts';
 
-const api: MelroApi = {
+const api: PinguApi = {
   invoke(channel, ...payload) {
     if (!(channel in invokeChannels)) throw new Error(`Canal IPC desconhecido: ${channel}`);
     return ipcRenderer.invoke(channel, payload[0]);
@@ -15,4 +15,4 @@ const api: MelroApi = {
   },
 };
 
-contextBridge.exposeInMainWorld('melro', api);
+contextBridge.exposeInMainWorld('pingu', api);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CardPlacement } from '@melro/contracts';
+import type { CardPlacement } from '@pingu/contracts';
 import { api } from '../shared/api';
 import { CardStack } from './CardStack';
 import { StatusBar } from './StatusBar';
@@ -19,17 +19,17 @@ export function App() {
 
   useEffect(() => {
     const state = useOverlay.getState();
-    const melro = api();
-    void melro.invoke('session:get-status').then(state.setStatus);
-    void melro.invoke('overlay:get-layout').then(state.setLayout);
+    const pingu = api();
+    void pingu.invoke('session:get-status').then(state.setStatus);
+    void pingu.invoke('overlay:get-layout').then(state.setLayout);
 
     const unsubscribe = [
-      melro.on('session:status', state.setStatus),
-      melro.on('vocab:card', state.addCard),
-      melro.on('vocab:card-update', state.updateCard),
-      melro.on('vocab:card-seen', state.seenCard),
-      melro.on('vocab:card-remove', ({ lemma }) => state.removeCard(lemma)),
-      melro.on('overlay:layout', state.setLayout),
+      pingu.on('session:status', state.setStatus),
+      pingu.on('vocab:card', state.addCard),
+      pingu.on('vocab:card-update', state.updateCard),
+      pingu.on('vocab:card-seen', state.seenCard),
+      pingu.on('vocab:card-remove', ({ lemma }) => state.removeCard(lemma)),
+      pingu.on('overlay:layout', state.setLayout),
     ];
     const expiry = setInterval(() => useOverlay.getState().expireCards(), EXPIRE_CHECK_MS);
     return () => {

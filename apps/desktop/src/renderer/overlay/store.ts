@@ -4,7 +4,7 @@ import {
   type OverlayLayout,
   type SessionStatus,
   type WordCard,
-} from '@melro/contracts';
+} from '@pingu/contracts';
 import { create } from 'zustand';
 
 const CARD_LIFETIME_MS = 3 * 60_000;

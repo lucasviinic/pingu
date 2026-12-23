@@ -1,4 +1,4 @@
-import type { SessionStatus } from '@melro/contracts';
+import type { SessionStatus } from '@pingu/contracts';
 
 export type StatusBarMode = 'bar' | 'hidden';
 
