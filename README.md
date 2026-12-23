@@ -1,6 +1,8 @@
 <div align="center">
 
-# Pingu
+<h1>
+  <img src="pingu-icon.png" width="36" align="top" alt="" />&nbsp;Pingu
+</h1>
 
 **Learn English from the shows you already watch, without pausing the video.**
 
