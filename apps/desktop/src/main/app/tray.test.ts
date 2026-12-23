@@ -5,33 +5,18 @@ import { trayIconPath } from './tray';
 const iconsDir = '/fake/icons';
 
 describe('trayIconPath', () => {
-  it('selects trayTemplate for idle state', () => {
-    expect(trayIconPath(iconsDir, 'idle', false)).toBe(join(iconsDir, 'trayTemplate.png'));
-    expect(trayIconPath(iconsDir, 'idle', true)).toBe(join(iconsDir, 'trayTemplate.png'));
+  it('selects trayTemplate for idle and active states', () => {
+    expect(trayIconPath(iconsDir, 'idle')).toBe(join(iconsDir, 'trayTemplate.png'));
+    expect(trayIconPath(iconsDir, 'active')).toBe(join(iconsDir, 'trayTemplate.png'));
   });
 
-  it('selects trayActive for active state', () => {
-    expect(trayIconPath(iconsDir, 'active', false)).toContain('trayActive');
-    expect(trayIconPath(iconsDir, 'active', true)).toContain('trayActive');
+  it('selects the attention template for attention state', () => {
+    expect(trayIconPath(iconsDir, 'attention')).toBe(join(iconsDir, 'trayAttentionTemplate.png'));
   });
 
-  it('selects trayAttention for attention state', () => {
-    expect(trayIconPath(iconsDir, 'attention', false)).toContain('trayAttention');
-    expect(trayIconPath(iconsDir, 'attention', true)).toContain('trayAttention');
-  });
-
-  it('never selects trayActive when state is attention', () => {
-    expect(trayIconPath(iconsDir, 'attention', false)).not.toContain('trayActive');
-    expect(trayIconPath(iconsDir, 'attention', true)).not.toContain('trayActive');
-  });
-
-  it('uses Light tone when shouldUseDarkColors is true', () => {
-    expect(trayIconPath(iconsDir, 'active', true)).toContain('Light');
-    expect(trayIconPath(iconsDir, 'attention', true)).toContain('Light');
-  });
-
-  it('uses Dark tone when shouldUseDarkColors is false', () => {
-    expect(trayIconPath(iconsDir, 'active', false)).toContain('Dark');
-    expect(trayIconPath(iconsDir, 'attention', false)).toContain('Dark');
+  it('only ever uses template images so the menu bar can tint them', () => {
+    for (const state of ['idle', 'active', 'attention'] as const) {
+      expect(trayIconPath(iconsDir, state)).toContain('Template');
+    }
   });
 });

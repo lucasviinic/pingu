@@ -14,17 +14,17 @@ const glyph = (color, dot) => `
         <span style="position:absolute;left:0;top:0.5px;width:13px;height:13px;border:1.6px solid ${color};border-radius:50%;box-sizing:border-box"></span>
         <span style="position:absolute;left:7.2px;top:5.7px;width:2.6px;height:2.6px;border-radius:50%;background:${color}"></span>
         <span style="position:absolute;left:12px;top:4px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:4.5px solid ${color}"></span>
-        ${dot ? '<span style="position:absolute;top:-2px;right:-2px;width:5px;height:5px;border-radius:50%;background:#FF453A"></span>' : ''}
+        ${dot ? `<span style="position:absolute;top:-2px;right:-2px;width:5px;height:5px;border-radius:50%;background:${color}"></span>` : ''}
       </span>
     </div>
   </body>`;
 
+// Every icon is a template image (name ends in "Template"), drawn in black so
+// macOS can tint it to match the menu bar and keep it visible on any theme.
+// idle and active share the plain mark; attention adds a notice dot.
 const ICONS = [
   ['trayTemplate', '#000', false],
-  ['trayActiveLight', '#fff', false],
-  ['trayActiveDark', '#000', false],
-  ['trayAttentionLight', '#fff', true],
-  ['trayAttentionDark', '#000', true],
+  ['trayAttentionTemplate', '#000', true],
 ];
 
 const browser = await chromium.launch({ channel: 'chrome' });

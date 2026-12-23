@@ -1,17 +1,15 @@
 import { join } from 'node:path';
-import { nativeImage, nativeTheme, Tray } from 'electron';
+import { nativeImage, Tray } from 'electron';
 
 export type TrayState = 'idle' | 'active' | 'attention';
 
-export function trayIconPath(
-  iconsDir: string,
-  state: TrayState,
-  shouldUseDarkColors: boolean,
-): string {
-  if (state === 'idle') return join(iconsDir, 'trayTemplate.png');
-  const tone = shouldUseDarkColors ? 'Light' : 'Dark';
-  if (state === 'attention') return join(iconsDir, `trayAttention${tone}.png`);
-  return join(iconsDir, `trayActive${tone}.png`);
+// All icons are template images (their names end in "Template"), so macOS
+// tints them to match the menu bar. That keeps the icon visible on both light
+// and dark menu bars — unlike per-tone icons, which break here because the app
+// forces nativeTheme to dark and so always reports shouldUseDarkColors = true.
+export function trayIconPath(iconsDir: string, state: TrayState): string {
+  if (state === 'attention') return join(iconsDir, 'trayAttentionTemplate.png');
+  return join(iconsDir, 'trayTemplate.png');
 }
 
 export class AppTray {
@@ -25,22 +23,15 @@ export class AppTray {
     this.tray = new Tray(this.icon());
     this.tray.setToolTip('Pingu');
     this.tray.on('click', () => onClick(this.tray.getBounds()));
-    nativeTheme.on('updated', () => this.refresh());
   }
 
   setState(state: TrayState): void {
     if (state === this.state) return;
     this.state = state;
-    this.refresh();
-  }
-
-  private refresh() {
     this.tray.setImage(this.icon());
   }
 
   private icon() {
-    return nativeImage.createFromPath(
-      trayIconPath(this.iconsDir, this.state, nativeTheme.shouldUseDarkColors),
-    );
+    return nativeImage.createFromPath(trayIconPath(this.iconsDir, this.state));
   }
 }
