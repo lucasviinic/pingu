@@ -60,9 +60,11 @@ function shuffle<T>(items: T[]): T[] {
 function configurePaths() {
   app.setName('Pingu');
   const userData = process.env.PINGU_USER_DATA;
+  // Keep the legacy "Melro" data directory so existing installs don't lose
+  // the database and configuration they already have.
   app.setPath(
     'userData',
-    !app.isPackaged && userData ? userData : join(app.getPath('appData'), 'Pingu'),
+    !app.isPackaged && userData ? userData : join(app.getPath('appData'), 'Melro'),
   );
 }
 
@@ -71,7 +73,9 @@ async function bootstrap() {
   app.dock?.hide();
 
   const userData = app.getPath('userData');
-  const { db, close } = openDatabase(join(userData, 'pingu.db'), migrationsDir());
+  // The database file keeps its original "melro.db" name to stay backward
+  // compatible with existing installs.
+  const { db, close } = openDatabase(join(userData, 'melro.db'), migrationsDir());
   const repos = createRepositories(db);
   const secrets = createSafeStorageSecrets(join(userData, 'secrets.json'));
   const settings = new SettingsService({ repo: repos.settings, secrets });
