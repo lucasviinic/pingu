@@ -36,6 +36,12 @@ describe('SettingsService', () => {
     });
   });
 
+  it('recovers to the defaults when a stored value is no longer valid', () => {
+    repo.set('app', { ...defaultSettings, origin: 'both' } as unknown as Settings);
+    expect(() => service.get()).not.toThrow();
+    expect(service.get().origin).toBe('browser');
+  });
+
   it('starts with the defaults', () => {
     expect(service.get()).toMatchObject({
       level: 'B2',
