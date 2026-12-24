@@ -17,6 +17,7 @@ function sameToken(given: string | null, expected: string): boolean {
 
 export class ExtensionSource extends EventEmitter implements CaptionSource {
   private server: WebSocketServer | null = null;
+  private stopped = false;
 
   constructor(private readonly options: { token: string; port: number }) {
     super();
@@ -35,6 +36,7 @@ export class ExtensionSource extends EventEmitter implements CaptionSource {
   }
 
   start(): Promise<void> {
+    this.stopped = false;
     return new Promise((resolve, reject) => {
       const server = new WebSocketServer({
         host: LOOPBACK,
@@ -53,8 +55,8 @@ export class ExtensionSource extends EventEmitter implements CaptionSource {
         resolve();
       });
       server.on('connection', (socket) => {
-        this.emit('connection-change');
-        socket.on('close', () => this.emit('connection-change'));
+        this.notifyConnectionChange();
+        socket.on('close', () => this.notifyConnectionChange());
         socket.on('error', () => socket.terminate());
         socket.on('message', (data) => this.handleMessage(socket, String(data)));
       });
@@ -64,10 +66,18 @@ export class ExtensionSource extends EventEmitter implements CaptionSource {
   stop(): Promise<void> {
     return new Promise((resolve) => {
       if (!this.server) return resolve();
+      // Terminating clients fires their 'close' handler. Suppress the resulting
+      // connection-change so consumers (which read settings from the database)
+      // don't run while the app is shutting down and the database is closing.
+      this.stopped = true;
       this.server.clients.forEach((client) => client.terminate());
       this.server.close(() => resolve());
       this.server = null;
     });
+  }
+
+  private notifyConnectionChange() {
+    if (!this.stopped) this.emit('connection-change');
   }
 
   sendHighlight(text: string, surfaces: string[]): void {

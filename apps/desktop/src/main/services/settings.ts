@@ -36,7 +36,13 @@ export class SettingsService {
   get(): Settings {
     if (!this.cached) {
       const stored = this.deps.repo.get(SETTINGS_KEY);
-      this.cached = SettingsSchema.parse({ ...defaultSettings, ...(stored as object | undefined) });
+      const merged = { ...defaultSettings, ...(stored as object | undefined) };
+      // A stored value from an older build may no longer satisfy the schema (an
+      // enum option that was since removed, say). Fall back to the defaults
+      // instead of throwing, so one stale field can't keep the whole app from
+      // starting.
+      const parsed = SettingsSchema.safeParse(merged);
+      this.cached = parsed.success ? parsed.data : SettingsSchema.parse(defaultSettings);
     }
     return this.cached;
   }

@@ -134,4 +134,16 @@ describe('ExtensionSource', () => {
     await opened(socket);
     expect(source.connected).toBe(true);
   });
+
+  it('stops reporting connection changes once it is stopped', async () => {
+    const socket = connect(TOKEN);
+    await opened(socket);
+    let changes = 0;
+    source.on('connection-change', () => {
+      changes += 1;
+    });
+    await source.stop();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(changes).toBe(0);
+  });
 });
